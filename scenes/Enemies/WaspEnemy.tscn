@@ -1,0 +1,202 @@
+[gd_scene format=3 uid="uid://dev4iw7p3olry"]
+
+[ext_resource type="Script" uid="uid://bsboaymhvrjll" path="res://scripts/wasp.gd" id="1_3y5b2"]
+[ext_resource type="Texture2D" uid="uid://b20vpxuonsmu" path="res://assets/spr_wasp.png" id="2_rypr7"]
+[ext_resource type="Texture2D" uid="uid://dqrprc37pyhui" path="res://assets/spr_shooter_enemy_leave_placeholder.png" id="2_xjw1t"]
+[ext_resource type="Texture2D" uid="uid://c3wrcigqexdx4" path="res://assets/spr_shooter_enemy_shoot_placeholder.png" id="4_4wwoe"]
+[ext_resource type="Texture2D" uid="uid://bevoplw50k38q" path="res://assets/spr_shooter_enemy_victory_placeholder.png" id="5_wcfl0"]
+[ext_resource type="AudioStream" uid="uid://cmpmreri7jbgm" path="res://audio/sfx/sfx_wasp1.wav" id="6_0mmih"]
+[ext_resource type="AudioStream" uid="uid://c326sceq4e87l" path="res://audio/sfx/sfx_wasp2.wav" id="7_qqavx"]
+[ext_resource type="AudioStream" uid="uid://brdstu37v5l4m" path="res://audio/sfx/sfx_wasp3.wav" id="8_vbxjy"]
+[ext_resource type="AudioStream" uid="uid://ct65rd2ffirw2" path="res://audio/sfx/sfx_wasp4.wav" id="9_jso68"]
+[ext_resource type="AudioStream" uid="uid://b410oxc2wrfwe" path="res://audio/sfx/sfx_wasp5.wav" id="10_fod4h"]
+[ext_resource type="AudioStream" uid="uid://8bmbmfh6s7oq" path="res://audio/sfx/sfx_wasp6.wav" id="11_crsku"]
+[ext_resource type="AudioStream" uid="uid://ceflcv371q6nc" path="res://audio/sfx/sfx_bughit.wav" id="12_qqavx"]
+[ext_resource type="AudioStream" uid="uid://dej4vcjasxque" path="res://audio/sfx/sfx_warning.wav" id="12_vbxjy"]
+[ext_resource type="AudioStream" uid="uid://fhc36r0in0co" path="res://audio/sfx/sfx_whoosh.wav" id="13_jso68"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xjw1t"]
+atlas = ExtResource("2_rypr7")
+region = Rect2(0, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rypr7"]
+atlas = ExtResource("2_rypr7")
+region = Rect2(200, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4wwoe"]
+atlas = ExtResource("2_rypr7")
+region = Rect2(400, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wcfl0"]
+atlas = ExtResource("2_rypr7")
+region = Rect2(0, 200, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m5kvq"]
+atlas = ExtResource("2_rypr7")
+region = Rect2(200, 200, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6w3e2"]
+atlas = ExtResource("2_rypr7")
+region = Rect2(400, 200, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_whygf"]
+atlas = ExtResource("2_xjw1t")
+region = Rect2(0, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yu04c"]
+atlas = ExtResource("4_4wwoe")
+region = Rect2(0, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nehqq"]
+atlas = ExtResource("2_rypr7")
+region = Rect2(0, 400, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_efei0"]
+atlas = ExtResource("2_rypr7")
+region = Rect2(200, 400, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fkmv3"]
+atlas = ExtResource("2_rypr7")
+region = Rect2(400, 400, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ds1w2"]
+atlas = ExtResource("5_wcfl0")
+region = Rect2(0, 0, 200, 200)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xsyr0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xjw1t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rypr7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4wwoe")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wcfl0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m5kvq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6w3e2")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_whygf")
+}],
+"loop": 1,
+"name": &"leave",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yu04c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yu04c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yu04c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yu04c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yu04c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yu04c")
+}],
+"loop": 0,
+"name": &"shoot",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nehqq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_efei0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fkmv3")
+}],
+"loop": 1,
+"name": &"sting",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ds1w2")
+}],
+"loop": 1,
+"name": &"victory",
+"speed": 24.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pqwjj"]
+size = Vector2(126, 116)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_pqwjj"]
+streams_count = 6
+stream_0/stream = ExtResource("6_0mmih")
+stream_1/stream = ExtResource("7_qqavx")
+stream_2/stream = ExtResource("8_vbxjy")
+stream_3/stream = ExtResource("9_jso68")
+stream_4/stream = ExtResource("10_fod4h")
+stream_5/stream = ExtResource("11_crsku")
+
+[node name="Wasp" type="Area2D" unique_id=2076613886 groups=["Enemies"]]
+y_sort_enabled = true
+script = ExtResource("1_3y5b2")
+metadata/_edit_vertical_guides_ = [-280.0]
+
+[node name="EnemySprites" type="AnimatedSprite2D" parent="." unique_id=1816732879]
+texture_filter = 1
+position = Vector2(-1, -6)
+sprite_frames = SubResource("SpriteFrames_xsyr0")
+animation = &"fly"
+autoplay = "fly"
+
+[node name="BulletSpawner" type="Marker2D" parent="." unique_id=2066175478]
+
+[node name="ShootTime" type="Timer" parent="." unique_id=1839438353]
+one_shot = true
+
+[node name="EnemyCollision" type="CollisionShape2D" parent="." unique_id=9137417]
+position = Vector2(-1, -13)
+shape = SubResource("RectangleShape2D_pqwjj")
+
+[node name="WaspSounds" type="AudioStreamPlayer2D" parent="." unique_id=1354394915]
+position = Vector2(-1, -13)
+stream = SubResource("AudioStreamRandomizer_pqwjj")
+volume_db = 1.0
+
+[node name="WarningSound" type="AudioStreamPlayer2D" parent="." unique_id=666083939]
+position = Vector2(-1, -13)
+stream = ExtResource("12_vbxjy")
+
+[node name="WhooshSound" type="AudioStreamPlayer2D" parent="." unique_id=2047908480]
+position = Vector2(-1, -13)
+stream = ExtResource("13_jso68")
+
+[node name="DieSound" type="AudioStreamPlayer2D" parent="." unique_id=1286390320]
+stream = ExtResource("12_qqavx")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="tree_exited" from="." to="." method="_on_tree_exited"]
+[connection signal="animation_finished" from="EnemySprites" to="." method="_on_enemy_sprites_animation_finished"]
+[connection signal="timeout" from="ShootTime" to="." method="_on_shoot_time_timeout"]

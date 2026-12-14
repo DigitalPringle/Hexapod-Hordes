@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://dwm6nlu3t503k"]
+
+[ext_resource type="Texture2D" uid="uid://digny3n0dpe4" path="res://assets/Backgrounds/bg_crops.png" id="1_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://s0bqvcuw73cv" path="res://scenes/crosshair.tscn" id="2_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://dkq7j15u8w78u" path="res://scenes/HUD.tscn" id="3_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://dxx87pls6yer6" path="res://scenes/Enemies/EnemySpawner.tscn" id="4_iywne"]
+[ext_resource type="AudioStream" uid="uid://dvkhv1vgrxmyk" path="res://audio/sfx/sfx_bird_ambience.wav" id="5_iywne"]
+[ext_resource type="Script" uid="uid://bv0v4u4y3l7du" path="res://scripts/ambience.gd" id="6_u5sy4"]
+[ext_resource type="Texture2D" uid="uid://bwtof4bq5g78v" path="res://assets/spr_wavehello.png" id="7_u5sy4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_66w26"]
+atlas = ExtResource("1_lbhrr")
+region = Rect2(0, 0, 960, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p57ef"]
+atlas = ExtResource("1_lbhrr")
+region = Rect2(960, 0, 960, 540)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pqwjj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_66w26")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p57ef")
+}],
+"loop": 1,
+"name": &"crops",
+"speed": 1.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1vfo2"]
+atlas = ExtResource("7_u5sy4")
+region = Rect2(0, 0, 150, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hjcsb"]
+atlas = ExtResource("7_u5sy4")
+region = Rect2(150, 0, 150, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ktle"]
+atlas = ExtResource("7_u5sy4")
+region = Rect2(300, 0, 150, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l7b4h"]
+atlas = ExtResource("7_u5sy4")
+region = Rect2(0, 110, 150, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3mdse"]
+atlas = ExtResource("7_u5sy4")
+region = Rect2(150, 110, 150, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f48o8"]
+atlas = ExtResource("7_u5sy4")
+region = Rect2(300, 110, 150, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1bmgf"]
+atlas = ExtResource("7_u5sy4")
+region = Rect2(0, 220, 150, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v0xar"]
+atlas = ExtResource("7_u5sy4")
+region = Rect2(150, 220, 150, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vq22d"]
+atlas = ExtResource("7_u5sy4")
+region = Rect2(300, 220, 150, 110)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gee14"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1vfo2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hjcsb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ktle")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l7b4h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3mdse")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f48o8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1bmgf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v0xar")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vq22d")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 50.0
+}]
+
+[node name="game" type="Node2D" unique_id=1807090907]
+
+[node name="Background" type="AnimatedSprite2D" parent="." unique_id=396597926]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_pqwjj")
+animation = &"crops"
+autoplay = "crops"
+frame_progress = 0.7513751
+
+[node name="EnemySpawner" parent="." unique_id=1546180374 instance=ExtResource("4_iywne")]
+unique_name_in_owner = true
+
+[node name="Hud" parent="." unique_id=647121247 instance=ExtResource("3_lnu2h")]
+z_index = 2
+
+[node name="Crosshair" parent="." unique_id=587597914 instance=ExtResource("2_lnu2h")]
+z_index = 2
+position = Vector2(-656, 256)
+monitoring = false
+
+[node name="Ambience" type="AudioStreamPlayer2D" parent="." unique_id=200834836]
+unique_name_in_owner = true
+stream = ExtResource("5_iywne")
+volume_db = -5.0
+autoplay = true
+playback_type = 1
+script = ExtResource("6_u5sy4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=286783808]
+texture_filter = 1
+position = Vector2(0, 406)
+sprite_frames = SubResource("SpriteFrames_gee14")
+autoplay = "default"

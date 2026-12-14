@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://bscokjrqhngmr"]
+
+[ext_resource type="Script" uid="uid://ctdleew0qpy5a" path="res://scripts/fly.gd" id="1_51x7t"]
+[ext_resource type="Texture2D" uid="uid://keg43yksycol" path="res://assets/spr_fly.png" id="2_6jnff"]
+[ext_resource type="AudioStream" uid="uid://ceflcv371q6nc" path="res://audio/sfx/sfx_bughit.wav" id="3_cwg7o"]
+[ext_resource type="AudioStream" uid="uid://bvvjo7qwxxdtv" path="res://audio/sfx/sfx_fly1.wav" id="3_jtqe6"]
+[ext_resource type="AudioStream" uid="uid://dgwpr8quvrtjf" path="res://audio/sfx/sfx_fly2.wav" id="4_sllnu"]
+[ext_resource type="AudioStream" uid="uid://bvnxpbdjllkxt" path="res://audio/sfx/sfx_fly3.wav" id="5_lh7rc"]
+[ext_resource type="AudioStream" uid="uid://df20enp1jh1n" path="res://audio/sfx/sfx_fly4.wav" id="6_bpv34"]
+[ext_resource type="AudioStream" uid="uid://dfwcohukk1e3r" path="res://audio/sfx/sfx_fly5.wav" id="7_xw12h"]
+[ext_resource type="AudioStream" uid="uid://j1lbfm3uc7kk" path="res://audio/sfx/sfx_fly6.wav" id="8_a28fl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6jnff"]
+atlas = ExtResource("2_6jnff")
+region = Rect2(0, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0f1ne"]
+atlas = ExtResource("2_6jnff")
+region = Rect2(200, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hqvjt"]
+atlas = ExtResource("2_6jnff")
+region = Rect2(0, 200, 200, 200)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xsyr0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6jnff")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0f1ne")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hqvjt")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6jnff")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0f1ne")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hqvjt")
+}],
+"loop": 1,
+"name": &"victory",
+"speed": 24.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pqwjj"]
+size = Vector2(138, 103)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_pqwjj"]
+streams_count = 6
+stream_0/stream = ExtResource("3_jtqe6")
+stream_1/stream = ExtResource("4_sllnu")
+stream_2/stream = ExtResource("5_lh7rc")
+stream_3/stream = ExtResource("6_bpv34")
+stream_4/stream = ExtResource("7_xw12h")
+stream_5/stream = ExtResource("8_a28fl")
+
+[node name="Fly" type="Area2D" unique_id=1742438768 groups=["Enemies"]]
+y_sort_enabled = true
+script = ExtResource("1_51x7t")
+metadata/_edit_vertical_guides_ = [-280.0]
+
+[node name="EnemySprites" type="AnimatedSprite2D" parent="." unique_id=1816732879]
+texture_filter = 1
+position = Vector2(0, -3)
+sprite_frames = SubResource("SpriteFrames_xsyr0")
+animation = &"run"
+autoplay = "run"
+frame_progress = 0.4103427
+
+[node name="EnemyCollision" type="CollisionShape2D" parent="." unique_id=1732750819]
+position = Vector2(0, -3.5)
+shape = SubResource("RectangleShape2D_pqwjj")
+
+[node name="FlySounds" type="AudioStreamPlayer2D" parent="." unique_id=1933854219]
+stream = SubResource("AudioStreamRandomizer_pqwjj")
+volume_db = 1.0
+
+[node name="DieSound" type="AudioStreamPlayer2D" parent="." unique_id=1108266431]
+stream = ExtResource("3_cwg7o")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="tree_exited" from="." to="." method="_on_tree_exited"]

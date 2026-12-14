@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://paif17l1stm2"]
+
+[ext_resource type="Script" uid="uid://ci8pndwuo8f7k" path="res://scripts/test_button.gd" id="1_cqmua"]
+[ext_resource type="Texture2D" uid="uid://itqja5ffsn5y" path="res://icon.svg" id="2_7tghx"]
+[ext_resource type="AudioStream" uid="uid://buy87oex71qyw" path="res://audio/sfx/sfx_buttonpress.mp3" id="3_7tghx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pqwjj"]
+size = Vector2(128, 128)
+
+[node name="TestButton" type="StaticBody2D" unique_id=830138757]
+input_pickable = true
+script = ExtResource("1_cqmua")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1404366732]
+texture = ExtResource("2_7tghx")
+
+[node name="TestButtonCollision" type="CollisionShape2D" parent="." unique_id=1036138111]
+shape = SubResource("RectangleShape2D_pqwjj")
+
+[node name="SfxButtonpress" type="AudioStreamPlayer2D" parent="." unique_id=88367482]
+stream = ExtResource("3_7tghx")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

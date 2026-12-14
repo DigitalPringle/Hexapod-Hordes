@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cs6mko2yd8unw"]
+
+[ext_resource type="Texture2D" uid="uid://itqja5ffsn5y" path="res://icon.svg" id="1_ntb0n"]
+[ext_resource type="Script" uid="uid://bcb01u00x4dig" path="res://scripts/tset_nottub.gd" id="1_wh0fq"]
+[ext_resource type="AudioStream" uid="uid://god56udwao4r" path="res://audio/sfx/I WON THE GAME AGAIN!.wav" id="3_lob07"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pqwjj"]
+size = Vector2(128, 128)
+
+[node name="TsetNottub" type="StaticBody2D" unique_id=1592270074]
+input_pickable = true
+script = ExtResource("1_wh0fq")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1104044115]
+rotation = -3.1415927
+texture = ExtResource("1_ntb0n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1639491600]
+rotation = -0.009061122
+shape = SubResource("RectangleShape2D_pqwjj")
+
+[node name="IWonTheGameAgain!" type="AudioStreamPlayer" parent="." unique_id=1421365786]
+stream = ExtResource("3_lob07")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

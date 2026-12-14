@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://s0bqvcuw73cv"]
+
+[ext_resource type="Script" uid="uid://08nnlbaeikmc" path="res://scripts/crosshair.gd" id="1_norqy"]
+[ext_resource type="Texture2D" uid="uid://b0yjtejn6m47f" path="res://assets/spr_crosshair.png" id="2_qnjby"]
+[ext_resource type="Texture2D" uid="uid://d0qk6ou8gfmos" path="res://assets/spr_crosshair_empty.png" id="3_ihytv"]
+[ext_resource type="AudioStream" uid="uid://b0m60mdmdxflh" path="res://audio/sfx/sfx_spray.wav" id="4_ihytv"]
+[ext_resource type="AudioStream" uid="uid://ceflcv371q6nc" path="res://audio/sfx/sfx_bughit.wav" id="5_7gonl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ihytv"]
+atlas = ExtResource("2_qnjby")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7gonl"]
+atlas = ExtResource("3_ihytv")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xsyr0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ihytv")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7gonl")
+}],
+"loop": 1,
+"name": &"empty",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7gonl")
+}],
+"loop": 1,
+"name": &"reload",
+"speed": 24.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pqwjj"]
+radius = 24.0
+
+[node name="Crosshair" type="Area2D" unique_id=587597914]
+script = ExtResource("1_norqy")
+
+[node name="CrosshairSprites" type="AnimatedSprite2D" parent="." unique_id=1425002227]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_xsyr0")
+animation = &"reload"
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1905041546]
+shape = SubResource("CircleShape2D_pqwjj")
+
+[node name="SprayAudio" type="AudioStreamPlayer2D" parent="." unique_id=1574983550]
+stream = ExtResource("4_ihytv")
+
+[node name="ReloadTime" type="Timer" parent="." unique_id=974962581]
+wait_time = 0.25
+one_shot = true
+
+[node name="DieSound" type="AudioStreamPlayer2D" parent="." unique_id=1253831076]
+stream = ExtResource("5_7gonl")
+
+[connection signal="timeout" from="ReloadTime" to="." method="_on_reload_time_timeout"]

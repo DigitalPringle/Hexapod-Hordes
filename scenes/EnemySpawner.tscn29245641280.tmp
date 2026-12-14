@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dxx87pls6yer6"]
+
+[ext_resource type="Script" uid="uid://dxgsv8xmo44ny" path="res://scripts/enemy_spawner.gd" id="1_wimyj"]
+
+[node name="EnemySpawner" type="Control" unique_id=1965148346]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_wimyj")
+
+[node name="MainCamera2D" type="Camera2D" parent="." unique_id=185798645]
+position = Vector2(0, 160)
+limit_top = 10000000
+limit_bottom = -10000000
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]

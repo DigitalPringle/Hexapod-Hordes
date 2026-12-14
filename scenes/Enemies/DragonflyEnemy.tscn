@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://cc87stkvbciag"]
+
+[ext_resource type="Script" uid="uid://elxbyytwtud4" path="res://scripts/dragonfly.gd" id="1_81lky"]
+[ext_resource type="Texture2D" uid="uid://bu7yp3vumbncd" path="res://assets/spr_dragonfly.png" id="2_60gsi"]
+[ext_resource type="Texture2D" uid="uid://cbvtbdy15vxjj" path="res://assets/spr_fly_enemy_victory_placeholder.png" id="3_1nqnl"]
+[ext_resource type="AudioStream" uid="uid://cjtydyqr4m56i" path="res://audio/sfx/sfx_dragonfly1.wav" id="4_066xm"]
+[ext_resource type="AudioStream" uid="uid://lfcj7knewkw5" path="res://audio/sfx/sfx_dragonfly2.wav" id="5_flrja"]
+[ext_resource type="AudioStream" uid="uid://cmq3a4n65fwj" path="res://audio/sfx/sfx_dragonfly3.wav" id="6_npem8"]
+[ext_resource type="AudioStream" uid="uid://1eemwevoitv3" path="res://audio/sfx/sfx_dragonfly4.wav" id="7_bthib"]
+[ext_resource type="AudioStream" uid="uid://7b2o8xxaen1t" path="res://audio/sfx/sfx_dragonfly5.wav" id="8_eefi2"]
+[ext_resource type="AudioStream" uid="uid://dfvevluljoiru" path="res://audio/sfx/sfx_dragonfly6.wav" id="9_lqvol"]
+[ext_resource type="AudioStream" uid="uid://ceflcv371q6nc" path="res://audio/sfx/sfx_bughit.wav" id="10_flrja"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pe6aq"]
+atlas = ExtResource("2_60gsi")
+region = Rect2(0, 0, 300, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_81lky"]
+atlas = ExtResource("2_60gsi")
+region = Rect2(300, 0, 300, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_60gsi"]
+atlas = ExtResource("2_60gsi")
+region = Rect2(600, 0, 300, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fcig5"]
+atlas = ExtResource("3_1nqnl")
+region = Rect2(0, 0, 200, 200)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xsyr0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pe6aq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_81lky")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_60gsi")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fcig5")
+}],
+"loop": 1,
+"name": &"victory",
+"speed": 24.0
+}]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_pqwjj"]
+streams_count = 6
+stream_0/stream = ExtResource("4_066xm")
+stream_1/stream = ExtResource("5_flrja")
+stream_2/stream = ExtResource("6_npem8")
+stream_3/stream = ExtResource("7_bthib")
+stream_4/stream = ExtResource("8_eefi2")
+stream_5/stream = ExtResource("9_lqvol")
+
+[node name="Dragonfly" type="Area2D" unique_id=949331286 groups=["Enemies"]]
+y_sort_enabled = true
+script = ExtResource("1_81lky")
+metadata/_edit_vertical_guides_ = [-280.0]
+
+[node name="EnemySprites" type="AnimatedSprite2D" parent="." unique_id=1816732879]
+texture_filter = 1
+position = Vector2(0, -30)
+sprite_frames = SubResource("SpriteFrames_xsyr0")
+animation = &"run"
+autoplay = "run"
+
+[node name="EnemyCollisionR" type="CollisionPolygon2D" parent="." unique_id=868783930]
+position = Vector2(-6.5, 5)
+polygon = PackedVector2Array(-141.5, -22, -141.5, 22, -18.5, 25, 47.5, 28, 49.5, 34, 55.5, 38, 61.5, 38, 66.5, 34, 71.5, 34, 78.5, 40, 85.5, 39, 91.5, 34, 100.5, 34, 105.5, 41, 115.5, 41, 123.5, 37, 125.5, 29, 119.5, 8, 130.5, 8, 135.5, 2, 135.5, -23, 125.5, -37, 117.5, -47, 103.5, -48, 93.5, -42, 90.5, -36, 90.5, -29, 27.5, -30, 8.5, -22)
+
+[node name="EnemyCollisionL" type="CollisionPolygon2D" parent="." unique_id=914214926]
+visible = false
+position = Vector2(-8, 0)
+polygon = PackedVector2Array(-122, -18, -122, 6, -117, 14, -110, 42, -103, 46, -90, 46, -66, 45, -36, 42, -27, 27, -21, 30, -13, 30, 13, 29, 158, 27, 157, -17, 5, -15, -14, -26, -47, -25, -74, -25, -76, -32, -80, -38, -88, -43, -102, -43, -111, -34)
+disabled = true
+
+[node name="FlyTimer" type="Timer" parent="." unique_id=475472014]
+autostart = true
+
+[node name="DragonflySounds" type="AudioStreamPlayer2D" parent="." unique_id=1660575839]
+stream = SubResource("AudioStreamRandomizer_pqwjj")
+volume_db = 1.0
+
+[node name="DieSound" type="AudioStreamPlayer2D" parent="." unique_id=2042815863]
+stream = ExtResource("10_flrja")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="tree_exited" from="." to="." method="_on_tree_exited"]
+[connection signal="timeout" from="FlyTimer" to="." method="_on_fly_timer_timeout"]

@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://du8hiwsxhthku"]
+
+[ext_resource type="Script" uid="uid://6vaupuhdvuac" path="res://scripts/ladybug.gd" id="1_5ofv7"]
+[ext_resource type="Texture2D" uid="uid://chxkpemsxbll8" path="res://assets/spr_ladybug.png" id="2_5ofv7"]
+[ext_resource type="Texture2D" uid="uid://torpuhwpxru7" path="res://assets/spr_enemy_victory_placeholder.png" id="3_fbewf"]
+[ext_resource type="AudioStream" uid="uid://b7apubf4vti4i" path="res://audio/sfx/sfx_ladybug1.wav" id="4_n4a54"]
+[ext_resource type="AudioStream" uid="uid://bowiokoh4sf71" path="res://audio/sfx/sfx_ladybug2.wav" id="5_8m8vy"]
+[ext_resource type="AudioStream" uid="uid://tnn48ff4g0c2" path="res://audio/sfx/sfx_ladybug3.wav" id="6_yh1l7"]
+[ext_resource type="AudioStream" uid="uid://df2pq2ep0lucx" path="res://audio/sfx/sfx_ladybug4.wav" id="7_p07iq"]
+[ext_resource type="AudioStream" uid="uid://cga2hnn61hgjl" path="res://audio/sfx/sfx_ladybug5.wav" id="8_dlxae"]
+[ext_resource type="AudioStream" uid="uid://bnjs2xufjesbe" path="res://audio/sfx/sfx_ladybug6.wav" id="9_k32pl"]
+[ext_resource type="AudioStream" uid="uid://ceflcv371q6nc" path="res://audio/sfx/sfx_bughit.wav" id="10_8m8vy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ofv7"]
+atlas = ExtResource("2_5ofv7")
+region = Rect2(200, 200, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kjg8x"]
+atlas = ExtResource("2_5ofv7")
+region = Rect2(0, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fbewf"]
+atlas = ExtResource("2_5ofv7")
+region = Rect2(200, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qmdqs"]
+atlas = ExtResource("2_5ofv7")
+region = Rect2(0, 200, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tgfno"]
+atlas = ExtResource("3_fbewf")
+region = Rect2(0, 0, 200, 200)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xsyr0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ofv7")
+}],
+"loop": 1,
+"name": &"die",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kjg8x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fbewf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qmdqs")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tgfno")
+}],
+"loop": 1,
+"name": &"victory",
+"speed": 24.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pqwjj"]
+size = Vector2(174, 98)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_pqwjj"]
+streams_count = 6
+stream_0/stream = ExtResource("4_n4a54")
+stream_1/stream = ExtResource("5_8m8vy")
+stream_2/stream = ExtResource("6_yh1l7")
+stream_3/stream = ExtResource("7_p07iq")
+stream_4/stream = ExtResource("8_dlxae")
+stream_5/stream = ExtResource("9_k32pl")
+
+[node name="Ladybug" type="Area2D" unique_id=46993896 groups=["Enemies"]]
+z_as_relative = false
+script = ExtResource("1_5ofv7")
+metadata/_edit_vertical_guides_ = [-280.0]
+
+[node name="EnemySprites" type="AnimatedSprite2D" parent="." unique_id=1816732879]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_xsyr0")
+animation = &"fly"
+autoplay = "fly"
+
+[node name="EnemyCollision" type="CollisionShape2D" parent="." unique_id=1487650738]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_pqwjj")
+
+[node name="LadybugSounds" type="AudioStreamPlayer2D" parent="." unique_id=1077821228]
+stream = SubResource("AudioStreamRandomizer_pqwjj")
+volume_db = 1.0
+
+[node name="DieSound" type="AudioStreamPlayer2D" parent="." unique_id=1620636768]
+stream = ExtResource("10_8m8vy")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="tree_exited" from="." to="." method="_on_tree_exited"]

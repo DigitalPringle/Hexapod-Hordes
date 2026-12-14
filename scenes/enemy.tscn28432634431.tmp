@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://du8hiwsxhthku"]
+
+[ext_resource type="Texture2D" uid="uid://dlnwi7w0waofv" path="res://assets/spr_enemy_placeholder.png" id="1_7p1mj"]
+[ext_resource type="Script" uid="uid://6vaupuhdvuac" path="res://scripts/enemy.gd" id="1_md0e3"]
+
+[node name="Enemy" type="Control" unique_id=430457836]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_md0e3")
+
+[node name="SprEnemyPlaceholder" type="TextureRect" parent="." unique_id=1635301653]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 100.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_7p1mj")
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]

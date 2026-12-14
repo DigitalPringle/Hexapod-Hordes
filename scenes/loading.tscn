@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://cfd8gri2lss80"]
+
+[ext_resource type="Script" uid="uid://db7vlwyox8r0p" path="res://scripts/loading.gd" id="1_dhqfv"]
+[ext_resource type="Texture2D" uid="uid://c5kbqn4apxdhk" path="res://assets/spr_loadingscreen.png" id="2_101rs"]
+[ext_resource type="Texture2D" uid="uid://bubg5eq3cgmf3" path="res://assets/spr_shieldbug.png" id="3_101rs"]
+[ext_resource type="FontFile" uid="uid://clpy78puldoxp" path="res://fonts/Daydream DEMO.otf" id="3_yt702"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yt702"]
+atlas = ExtResource("3_101rs")
+region = Rect2(0, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ytni"]
+atlas = ExtResource("3_101rs")
+region = Rect2(200, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nxo4k"]
+atlas = ExtResource("3_101rs")
+region = Rect2(400, 0, 200, 200)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pqwjj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yt702")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ytni")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nxo4k")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 24.0
+}]
+
+[node name="Loading" type="Node2D" unique_id=764724039]
+script = ExtResource("1_dhqfv")
+
+[node name="LoadingBackground" type="Sprite2D" parent="." unique_id=48368930]
+position = Vector2(480, 270)
+texture = ExtResource("2_101rs")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=384960767]
+texture_filter = 1
+position = Vector2(891.99994, 489.99997)
+scale = Vector2(0.61802095, 0.61802095)
+sprite_frames = SubResource("SpriteFrames_pqwjj")
+autoplay = "default"
+frame_progress = 0.98211324
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1338701177]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 558.0
+offset_top = 586.0
+offset_right = 675.5
+offset_bottom = 613.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+pivot_offset = Vector2(118, 14)
+theme_override_fonts/font = ExtResource("3_yt702")
+show_percentage = false

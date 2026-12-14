@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://booeqkl38qat5"]
+
+[ext_resource type="Script" uid="uid://ph6agjv577xm" path="res://scripts/poison_cloud.gd" id="1_vyq0m"]
+[ext_resource type="Texture2D" uid="uid://camsbpd28u01v" path="res://assets/spr_poison_cloud.png" id="2_6wmm4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m12lj"]
+atlas = ExtResource("2_6wmm4")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3s5i4"]
+atlas = ExtResource("2_6wmm4")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f70ax"]
+atlas = ExtResource("2_6wmm4")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_71yuk"]
+atlas = ExtResource("2_6wmm4")
+region = Rect2(0, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wc7iv"]
+atlas = ExtResource("2_6wmm4")
+region = Rect2(96, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hi4f5"]
+atlas = ExtResource("2_6wmm4")
+region = Rect2(192, 96, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lowie"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m12lj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3s5i4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f70ax")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_71yuk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wc7iv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hi4f5")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 24.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pqwjj"]
+radius = 34.058773
+
+[node name="PoisonCloud" type="Area2D" unique_id=1504185155]
+script = ExtResource("1_vyq0m")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=803179310]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_lowie")
+autoplay = "default"
+frame = 1
+frame_progress = 0.8961781
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=672891033]
+shape = SubResource("CircleShape2D_pqwjj")
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

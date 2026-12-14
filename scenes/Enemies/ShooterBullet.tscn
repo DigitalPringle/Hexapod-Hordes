@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://jy4l5i0veeel"]
+
+[ext_resource type="Script" uid="uid://b3ari7xabbvkx" path="res://scripts/shooter_bullet.gd" id="1_4ivsd"]
+[ext_resource type="Texture2D" uid="uid://df5pdcwc14mqr" path="res://assets/spr_shooter_enemy_bullet_placeholder.png" id="2_oe48q"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rtyp0"]
+atlas = ExtResource("2_oe48q")
+region = Rect2(0, 0, 50, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xsyr0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rtyp0")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 24.0
+}]
+
+[node name="ShooterBullet" type="Control" unique_id=1069975508]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_4ivsd")
+metadata/_edit_vertical_guides_ = [-280.0]
+
+[node name="EnemySprites" type="AnimatedSprite2D" parent="." unique_id=1816732879 groups=["Enemies"]]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_xsyr0")
+animation = &"run"
+autoplay = "run"
+
+[node name="EnemyCollision" type="GridContainer" parent="." unique_id=685883230 groups=["Enemies"]]
+layout_mode = 0
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = 25.0
+
+[connection signal="tree_exited" from="." to="." method="_on_tree_exited"]
