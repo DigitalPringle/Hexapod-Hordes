@@ -9,14 +9,19 @@
 [ext_resource type="Texture2D" uid="uid://b1uow8l25tu4y" path="res://assets/spr_logo.png" id="6_85feu"]
 [ext_resource type="AudioStream" uid="uid://dvkhv1vgrxmyk" path="res://audio/sfx/sfx_bird_ambience.wav" id="8_3ej01"]
 [ext_resource type="Texture2D" uid="uid://bwtof4bq5g78v" path="res://assets/spr_wavehello.png" id="9_w20ru"]
+[ext_resource type="FontFile" uid="uid://baukep20lck2b" path="res://fonts/GrapeSoda.ttf" id="10_1vfo2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_66w26"]
 atlas = ExtResource("1_85feu")
 region = Rect2(0, 0, 960, 540)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_w20ru"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_q7lne"]
 atlas = ExtResource("2_3ej01")
 region = Rect2(0, 0, 960, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ijstc"]
+atlas = ExtResource("2_3ej01")
+region = Rect2(960, 0, 960, 540)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_pqwjj"]
 animations = [{
@@ -30,11 +35,14 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_w20ru")
+"texture": SubResource("AtlasTexture_q7lne")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ijstc")
 }],
 "loop": 1,
 "name": &"medows",
-"speed": 5.0
+"speed": 1.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pqwjj"]
@@ -118,6 +126,8 @@ texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_pqwjj")
 animation = &"medows"
 autoplay = "medows"
+frame = 1
+frame_progress = 0.24557336
 
 [node name="MainCamera2D" type="Camera2D" parent="." unique_id=636897451]
 limit_top = 10000000
@@ -205,6 +215,17 @@ texture_filter = 1
 position = Vector2(0, 406)
 sprite_frames = SubResource("SpriteFrames_q7lne")
 autoplay = "default"
+
+[node name="CopyRight" type="Label" parent="." unique_id=88206919]
+texture_filter = 1
+offset_left = -167.0
+offset_top = 233.0
+offset_right = 474.0
+offset_bottom = 268.875
+theme_override_fonts/font = ExtResource("10_1vfo2")
+theme_override_font_sizes/font_size = 21
+text = "© 2026 Jake North / DigitalPringle All Rights Reserved"
+horizontal_alignment = 2
 
 [connection signal="input_event" from="Play" to="Play" method="_on_input_event"]
 [connection signal="timeout" from="Play/StartGameTimer" to="Play" method="_on_start_game_timer_timeout"]
