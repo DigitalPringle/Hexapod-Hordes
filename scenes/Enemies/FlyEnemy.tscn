@@ -9,6 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://df20enp1jh1n" path="res://audio/sfx/sfx_fly4.wav" id="6_bpv34"]
 [ext_resource type="AudioStream" uid="uid://dfwcohukk1e3r" path="res://audio/sfx/sfx_fly5.wav" id="7_xw12h"]
 [ext_resource type="AudioStream" uid="uid://j1lbfm3uc7kk" path="res://audio/sfx/sfx_fly6.wav" id="8_a28fl"]
+[ext_resource type="AudioStream" uid="uid://fhc36r0in0co" path="res://audio/sfx/sfx_whoosh.wav" id="10_sllnu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6jnff"]
 atlas = ExtResource("2_6jnff")
@@ -88,6 +89,10 @@ volume_db = 1.0
 
 [node name="DieSound" type="AudioStreamPlayer2D" parent="." unique_id=1108266431]
 stream = ExtResource("3_cwg7o")
+
+[node name="WhooshSound" type="AudioStreamPlayer2D" parent="." unique_id=1306382118]
+position = Vector2(-1, -13)
+stream = ExtResource("10_sllnu")
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="tree_exited" from="." to="." method="_on_tree_exited"]

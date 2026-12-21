@@ -17,7 +17,10 @@ var fly_left = 0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
-	dragonfly_sounds.play()
+	GlobalVarables.bugs_in_game += 1
+	
+	if GlobalVarables.play_bugsounds == true:
+		dragonfly_sounds.play()
 	
 	fly_left = randi_range(0, 1)
 	
@@ -86,6 +89,7 @@ func _on_tree_exited() -> void:
 	if GlobalVarables.kills < GlobalVarables.needed_kills and scale.x < max_size and scale.y < max_size:
 		GlobalVarables.score += 1
 		GlobalVarables.kills += 1
+		GlobalVarables.bugs_in_game += -1
 		
 		if GlobalVarables.s_attack_activate == false and GlobalVarables.round > 9:
 			GlobalVarables.super_attack += 1

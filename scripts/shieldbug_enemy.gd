@@ -19,7 +19,10 @@ var hp = 2
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
-	shieldbug_sounds.play()
+	GlobalVarables.bugs_in_game += 1
+	
+	if GlobalVarables.play_bugsounds == true:
+		shieldbug_sounds.play()
 	
 	position = GlobalVarables.pos
 	
@@ -69,7 +72,13 @@ func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 			scale.y += -0.25
 			damage_timer.start()
 			enemy_sprites.play("hurt")
-			hurt_voice_sounds.play()
+			
+			#die_sound.play()
+			
+			if GlobalVarables.play_bugsounds == true:
+				hurt_voice_sounds.play()
+				
+			
 			
 		else:
 			queue_free()
@@ -85,6 +94,7 @@ func _on_tree_exited() -> void:
 	if GlobalVarables.kills < GlobalVarables.needed_kills and scale.x < max_size and scale.y < max_size:
 		GlobalVarables.score += 2
 		GlobalVarables.kills += 1
+		GlobalVarables.bugs_in_game += -1
 
 
 func _on_damage_timer_timeout() -> void:

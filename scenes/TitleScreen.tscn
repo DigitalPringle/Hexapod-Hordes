@@ -7,9 +7,24 @@
 [ext_resource type="Script" uid="uid://dldr402nvu6me" path="res://scripts/exit.gd" id="3_8k5og"]
 [ext_resource type="FontFile" uid="uid://clpy78puldoxp" path="res://fonts/Daydream DEMO.otf" id="5_4l16e"]
 [ext_resource type="Texture2D" uid="uid://b1uow8l25tu4y" path="res://assets/spr_logo.png" id="6_85feu"]
+[ext_resource type="Script" uid="uid://b7t0s2wnui7cs" path="res://scripts/bug_sounds.gd" id="6_hjcsb"]
+[ext_resource type="Texture2D" uid="uid://chxkpemsxbll8" path="res://assets/spr_ladybug.png" id="7_2ktle"]
 [ext_resource type="AudioStream" uid="uid://dvkhv1vgrxmyk" path="res://audio/sfx/sfx_bird_ambience.wav" id="8_3ej01"]
+[ext_resource type="AudioStream" uid="uid://b7apubf4vti4i" path="res://audio/sfx/sfx_ladybug1.wav" id="8_bdpe2"]
+[ext_resource type="AudioStream" uid="uid://bowiokoh4sf71" path="res://audio/sfx/sfx_ladybug2.wav" id="9_0d6if"]
 [ext_resource type="Texture2D" uid="uid://bwtof4bq5g78v" path="res://assets/spr_wavehello.png" id="9_w20ru"]
 [ext_resource type="FontFile" uid="uid://baukep20lck2b" path="res://fonts/GrapeSoda.ttf" id="10_1vfo2"]
+[ext_resource type="AudioStream" uid="uid://tnn48ff4g0c2" path="res://audio/sfx/sfx_ladybug3.wav" id="10_hvy54"]
+[ext_resource type="AudioStream" uid="uid://df2pq2ep0lucx" path="res://audio/sfx/sfx_ladybug4.wav" id="11_dchwh"]
+[ext_resource type="AudioStream" uid="uid://cga2hnn61hgjl" path="res://audio/sfx/sfx_ladybug5.wav" id="12_jk6fi"]
+[ext_resource type="AudioStream" uid="uid://bnjs2xufjesbe" path="res://audio/sfx/sfx_ladybug6.wav" id="13_2n7uf"]
+[ext_resource type="AudioStream" uid="uid://dobe5p3paomau" path="res://audio/sfx/sfx_shieldbug_hurt1.wav" id="14_gyoo8"]
+[ext_resource type="AudioStream" uid="uid://v241ukni2ddn" path="res://audio/sfx/sfx_shieldbug_hurt2.wav" id="15_60dxp"]
+[ext_resource type="AudioStream" uid="uid://dxiv7hhi7e5xo" path="res://audio/sfx/sfx_shieldbug_hurt3.wav" id="16_p8bvb"]
+[ext_resource type="AudioStream" uid="uid://jt84guuphtlm" path="res://audio/sfx/sfx_shieldbug_hurt4.wav" id="17_opvi4"]
+[ext_resource type="AudioStream" uid="uid://dpvkdxgjqvot" path="res://audio/sfx/sfx_shieldbug_hurt5.wav" id="18_65pcn"]
+[ext_resource type="AudioStream" uid="uid://ciku108x3h8c7" path="res://audio/sfx/sfx_shieldbug_hurt6.wav" id="19_1ska7"]
+[ext_resource type="AudioStream" uid="uid://ceflcv371q6nc" path="res://audio/sfx/sfx_bughit.wav" id="20_0d6if"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_66w26"]
 atlas = ExtResource("1_85feu")
@@ -45,8 +60,64 @@ animations = [{
 "speed": 1.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_pqwjj"]
-size = Vector2(218, 87)
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4bqf"]
+atlas = ExtResource("7_2ktle")
+region = Rect2(200, 200, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1nrh6"]
+atlas = ExtResource("7_2ktle")
+region = Rect2(0, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_08fpa"]
+atlas = ExtResource("7_2ktle")
+region = Rect2(200, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bdpe2"]
+atlas = ExtResource("7_2ktle")
+region = Rect2(0, 200, 200, 200)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lowie"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y4bqf")
+}],
+"loop": 1,
+"name": &"die",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1nrh6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_08fpa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bdpe2")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 24.0
+}]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_507xd"]
+streams_count = 6
+stream_0/stream = ExtResource("8_bdpe2")
+stream_1/stream = ExtResource("9_0d6if")
+stream_2/stream = ExtResource("10_hvy54")
+stream_3/stream = ExtResource("11_dchwh")
+stream_4/stream = ExtResource("12_jk6fi")
+stream_5/stream = ExtResource("13_2n7uf")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_02qso"]
+streams_count = 6
+stream_0/stream = ExtResource("14_gyoo8")
+stream_1/stream = ExtResource("15_60dxp")
+stream_2/stream = ExtResource("16_p8bvb")
+stream_3/stream = ExtResource("17_opvi4")
+stream_4/stream = ExtResource("18_65pcn")
+stream_5/stream = ExtResource("19_1ska7")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1vfo2"]
 atlas = ExtResource("9_w20ru")
@@ -133,24 +204,36 @@ frame_progress = 0.24557336
 limit_top = 10000000
 limit_bottom = -10000000
 
-[node name="Play" type="Area2D" parent="." unique_id=398097810]
-position = Vector2(-243, 155)
-monitoring = false
+[node name="Play" type="Button" parent="." unique_id=1370490801]
+offset_left = -243.0
+offset_top = 163.0
+offset_right = -235.0
+offset_bottom = 171.0
+action_mode = 0
 script = ExtResource("1_dfj8j")
 metadata/_edit_use_anchors_ = true
 
-[node name="TextureRect" type="Sprite2D" parent="Play" unique_id=995304534]
+[node name="TextureRect" type="TextureRect" parent="Play" unique_id=14927847]
 texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -113.0
+offset_top = -43.5
+offset_right = 113.0
+offset_bottom = 43.5
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("3_4l16e")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Play" unique_id=2105587631]
-position = Vector2(0, -8.5)
-shape = SubResource("RectangleShape2D_pqwjj")
 
 [node name="StartGameTimer" type="Timer" parent="Play" unique_id=951734227]
 one_shot = true
 
 [node name="Label" type="Label" parent="Play" unique_id=579276177]
+layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -167,23 +250,92 @@ theme_override_fonts/font = ExtResource("5_4l16e")
 theme_override_font_sizes/font_size = 21
 text = "PLAY"
 
-[node name="Exit" type="Area2D" parent="." unique_id=1210077895]
-position = Vector2(239, 155)
-monitoring = false
+[node name="BugSounds" type="Button" parent="." unique_id=2005635166]
+offset_top = 147.0
+offset_bottom = 147.0
+action_mode = 0
+script = ExtResource("6_hjcsb")
+metadata/_edit_use_anchors_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="BugSounds" unique_id=1920398553]
+texture_filter = 1
+position = Vector2(0, -49)
+sprite_frames = SubResource("SpriteFrames_lowie")
+animation = &"fly"
+
+[node name="TextureRect" type="TextureRect" parent="BugSounds" unique_id=1210412237]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -113.0
+offset_top = -43.5
+offset_right = 113.0
+offset_bottom = 43.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_4l16e")
+
+[node name="Label" type="Label" parent="BugSounds" unique_id=351950290]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -106.0
+offset_top = -31.0
+offset_right = 112.0
+offset_bottom = 40.25
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_4l16e")
+theme_override_font_sizes/font_size = 21
+text = "VOICE ON"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LadybugSounds" type="AudioStreamPlayer2D" parent="BugSounds" unique_id=1325913554]
+stream = SubResource("AudioStreamRandomizer_507xd")
+volume_db = 1.0
+
+[node name="HurtVoiceSounds" type="AudioStreamPlayer2D" parent="BugSounds" unique_id=715245613]
+stream = SubResource("AudioStreamRandomizer_02qso")
+
+[node name="DieSound" type="AudioStreamPlayer2D" parent="BugSounds" unique_id=558027954]
+stream = ExtResource("20_0d6if")
+
+[node name="Exit" type="Button" parent="." unique_id=663362960]
+offset_left = 239.0
+offset_top = 163.0
+offset_right = 247.0
+offset_bottom = 171.0
+action_mode = 0
 script = ExtResource("3_8k5og")
 metadata/_edit_use_anchors_ = true
 
-[node name="TextureRect" type="Sprite2D" parent="Exit" unique_id=497193507]
+[node name="TextureRect" type="TextureRect" parent="Exit" unique_id=583473045]
 texture_filter = 1
-position = Vector2(0, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -113.0
+offset_top = -43.5
+offset_right = 113.0
+offset_bottom = 43.5
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("3_4l16e")
-metadata/_edit_use_anchors_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Exit" unique_id=650362786]
-position = Vector2(0, -7.5)
-shape = SubResource("RectangleShape2D_pqwjj")
 
 [node name="Label" type="Label" parent="Exit" unique_id=1220035001]
+layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -224,9 +376,10 @@ offset_right = 474.0
 offset_bottom = 268.875
 theme_override_fonts/font = ExtResource("10_1vfo2")
 theme_override_font_sizes/font_size = 21
-text = "© 2026 Jake North / DigitalPringle All Rights Reserved"
+text = "© DigitalPringle/ Jake North 2026"
 horizontal_alignment = 2
 
-[connection signal="input_event" from="Play" to="Play" method="_on_input_event"]
+[connection signal="button_down" from="Play" to="Play" method="_on_button_down"]
 [connection signal="timeout" from="Play/StartGameTimer" to="Play" method="_on_start_game_timer_timeout"]
-[connection signal="input_event" from="Exit" to="Exit" method="_on_input_event"]
+[connection signal="button_down" from="BugSounds" to="BugSounds" method="_on_button_down"]
+[connection signal="button_down" from="Exit" to="Exit" method="_on_button_down"]

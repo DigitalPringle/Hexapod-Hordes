@@ -144,8 +144,9 @@ stream = SubResource("AudioStreamRandomizer_ke5ft")
 stream = SubResource("AudioStreamRandomizer_s7lci")
 volume_db = 1.0
 
-[node name="DieSound" type="AudioStreamPlayer2D" parent="." unique_id=1575005133]
+[node name="DieSound" type="AudioStreamPlayer2D" parent="." unique_id=2047178528]
 stream = ExtResource("17_347hd")
+volume_db = 2.0
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="tree_exited" from="." to="." method="_on_tree_exited"]

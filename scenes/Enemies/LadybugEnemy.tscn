@@ -95,8 +95,9 @@ shape = SubResource("RectangleShape2D_pqwjj")
 stream = SubResource("AudioStreamRandomizer_pqwjj")
 volume_db = 1.0
 
-[node name="DieSound" type="AudioStreamPlayer2D" parent="." unique_id=1620636768]
+[node name="DieSound" type="AudioStreamPlayer" parent="." unique_id=1800879530]
 stream = ExtResource("10_8m8vy")
+playback_type = 1
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="tree_exited" from="." to="." method="_on_tree_exited"]

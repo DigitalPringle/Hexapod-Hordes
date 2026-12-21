@@ -7,6 +7,8 @@
 [ext_resource type="AudioStream" uid="uid://dvkhv1vgrxmyk" path="res://audio/sfx/sfx_bird_ambience.wav" id="5_iywne"]
 [ext_resource type="Script" uid="uid://bv0v4u4y3l7du" path="res://scripts/ambience.gd" id="6_u5sy4"]
 [ext_resource type="Texture2D" uid="uid://bwtof4bq5g78v" path="res://assets/spr_wavehello.png" id="7_u5sy4"]
+[ext_resource type="AudioStream" uid="uid://ceflcv371q6nc" path="res://audio/sfx/sfx_bughit.wav" id="8_gee14"]
+[ext_resource type="Script" uid="uid://bavpgp2nt1njv" path="res://scripts/die_sound.gd" id="9_0tnpc"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_66w26"]
 atlas = ExtResource("1_lbhrr")
@@ -134,3 +136,8 @@ texture_filter = 1
 position = Vector2(0, 406)
 sprite_frames = SubResource("SpriteFrames_gee14")
 autoplay = "default"
+
+[node name="DieSound" type="AudioStreamPlayer2D" parent="." unique_id=625025534]
+unique_name_in_owner = true
+stream = ExtResource("8_gee14")
+script = ExtResource("9_0tnpc")

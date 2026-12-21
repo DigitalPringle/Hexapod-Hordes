@@ -4,7 +4,8 @@ extends Area2D
 @onready var enemy_sprites: AnimatedSprite2D = $EnemySprites
 @onready var enemy_collision: CollisionShape2D = $EnemyCollision
 @onready var ladybug_sounds: AudioStreamPlayer2D = $LadybugSounds
-@onready var die_sound: AudioStreamPlayer2D = $DieSound
+@onready var die_sound: AudioStreamPlayer = $DieSound
+
 
 
 var speed = 0.005
@@ -14,7 +15,10 @@ var max_size = 2
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
-	ladybug_sounds.play()
+	GlobalVarables.bugs_in_game += 1
+	
+	if GlobalVarables.play_bugsounds == true:
+		ladybug_sounds.play()
 	
 	position = GlobalVarables.pos
 	
@@ -56,7 +60,6 @@ func _process(delta: float) -> void:
 func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if Input.is_action_just_pressed("left_click") and GlobalVarables.can_shoot == true and GlobalVarables.ammo > 0 and GlobalVarables.hp > 0:
 		queue_free()
-		die_sound.play()
 		
 
 
@@ -65,6 +68,8 @@ func _on_tree_exited() -> void:
 	if GlobalVarables.kills < GlobalVarables.needed_kills and scale.x < max_size and scale.y < max_size:
 		GlobalVarables.score += 1
 		GlobalVarables.kills += 1
+		GlobalVarables.bugs_in_game +=-1
+		die_sound.play()
 		
 		if GlobalVarables.s_attack_activate == false and GlobalVarables.round > 9:
 			GlobalVarables.super_attack += 1

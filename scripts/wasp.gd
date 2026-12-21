@@ -22,7 +22,10 @@ var charge = 0.1
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
-	wasp_sounds.play()
+	GlobalVarables.bugs_in_game += 1
+	
+	if GlobalVarables.play_bugsounds == true:
+		wasp_sounds.play()
 	
 	position = GlobalVarables.pos
 	
@@ -93,6 +96,8 @@ func _on_tree_exited() -> void:
 		
 		if GlobalVarables.s_attack_activate == false and GlobalVarables.round > 9:
 			GlobalVarables.super_attack += 1
+		
+		GlobalVarables.bugs_in_game += -1
 
 
 func _on_shoot_time_timeout() -> void:

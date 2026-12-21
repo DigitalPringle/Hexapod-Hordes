@@ -5,16 +5,23 @@ extends Area2D
 @onready var enemy_collision: CollisionShape2D = $EnemyCollision
 @onready var fly_sounds: AudioStreamPlayer2D = $FlySounds
 @onready var die_sound: AudioStreamPlayer2D = $DieSound
+@onready var whoosh_sound: AudioStreamPlayer2D = $WhooshSound
 
 
-var speed = 0.015
+var speed = 0.01
 var max_size = 2
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
-	fly_sounds.play()
+	GlobalVarables.bugs_in_game += 1
+	
+	if GlobalVarables.play_bugsounds == true:
+		fly_sounds.play()
+		
+	whoosh_sound.play()
+	
 	
 	position = GlobalVarables.pos
 	
@@ -64,6 +71,7 @@ func _on_tree_exited() -> void:
 	if GlobalVarables.kills < GlobalVarables.needed_kills and scale.x < max_size and scale.y < max_size:
 		GlobalVarables.score += 2
 		GlobalVarables.kills += 1
+		GlobalVarables.bugs_in_game += -1
 		
 		if GlobalVarables.s_attack_activate == false and GlobalVarables.round > 9:
 			GlobalVarables.super_attack += 1

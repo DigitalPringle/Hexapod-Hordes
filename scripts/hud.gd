@@ -10,8 +10,8 @@ extends Control
 @onready var enemy_spawner: Node2D = %EnemySpawner
 @onready var enemy_spawn_timer: Timer = %EnemySpawnTimer
 @onready var ammo_text: Label = $MainCamera2D/AmmoText
-@onready var restart: Area2D = $MainCamera2D/Restart
-@onready var menu: Area2D = $MainCamera2D/Menu
+@onready var restart: Button = $MainCamera2D/Restart
+@onready var menu: Button = $MainCamera2D/Menu
 @onready var super_attack: Label = $MainCamera2D/SuperAttack
 @onready var super_attack_timer: Timer = $SuperAttackTimer
 @onready var sattak_end_timer: Timer = $SattakEndTimer
@@ -23,6 +23,7 @@ extends Control
 @onready var menu_animation_player: AnimationPlayer = $MainCamera2D/Menu/MenuAnimationPlayer
 @onready var player_die_sound: AudioStreamPlayer2D = $PlayerDieSound
 @onready var round_over_sound: AudioStreamPlayer2D = $RoundOverSound
+@onready var bug_flying_sound: AudioStreamPlayer2D = $BugFlyingSound
 
 
 
@@ -35,6 +36,12 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	# Set HP Text
 	#hp_text.text = "HP: " + str(GlobalVarables.hp)
+	
+	if GlobalVarables.bugs_in_game > 0 and !bug_flying_sound.playing:
+		bug_flying_sound.play()
+	if GlobalVarables.bugs_in_game <= 0:
+		bug_flying_sound.stop()
+	
 	
 	# Set Score Text
 	score.text = str(GlobalVarables.score)
@@ -80,6 +87,7 @@ func _process(delta: float) -> void:
 		round_animation_player.play("appear")
 		round_over_sound.play()
 		well_done.visible = true
+		GlobalVarables.bugs_in_game = 0
 		
 		#enemy_spawner.spawn_enemies = false
 		#video_background.stream.set_file("res://videos/background videos/vid_"+str(GlobalVarables.background)+"_end.ogv")

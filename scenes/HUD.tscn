@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://bqirwsip4t0fv" path="res://scripts/menu.gd" id="8_8cuoo"]
 [ext_resource type="AudioStream" uid="uid://b254pflxpynu" path="res://audio/sfx/sfx_whatdahell.wav" id="9_8cuoo"]
 [ext_resource type="AudioStream" uid="uid://c0l33qy5bjy6c" path="res://audio/sfx/sfx_roundover.wav" id="9_cf6ij"]
+[ext_resource type="AudioStream" uid="uid://drca17n06j41x" path="res://audio/sfx/sfx_bugflying.wav" id="11_meimr"]
 
 [sub_resource type="Animation" id="Animation_meimr"]
 length = 0.001
@@ -142,9 +143,6 @@ _data = {
 &"appear": SubResource("Animation_8cuoo"),
 &"disappear": SubResource("Animation_cf6ij")
 }
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_pqwjj"]
-size = Vector2(218, 87)
 
 [sub_resource type="Animation" id="Animation_467v5"]
 length = 0.001
@@ -326,20 +324,31 @@ texture = ExtResource("3_1etfg")
 [node name="RoundAnimationPlayer" type="AnimationPlayer" parent="MainCamera2D/WellDone" unique_id=951794187]
 libraries/ = SubResource("AnimationLibrary_meimr")
 
-[node name="Restart" type="Area2D" parent="MainCamera2D" unique_id=514075859]
+[node name="Restart" type="Button" parent="MainCamera2D" unique_id=837126581]
 visible = false
-position = Vector2(-243, 0)
+offset_left = -243.0
+offset_right = -243.0
+action_mode = 0
 script = ExtResource("5_f6qnu")
 
-[node name="TextureRect" type="Sprite2D" parent="MainCamera2D/Restart" unique_id=641455994]
+[node name="TextureRect" type="TextureRect" parent="MainCamera2D/Restart" unique_id=1535474377]
 texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -113.0
+offset_top = -43.5
+offset_right = 113.0
+offset_bottom = 43.5
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("7_twldb")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MainCamera2D/Restart" unique_id=2092190873]
-position = Vector2(0, -9)
-shape = SubResource("RectangleShape2D_pqwjj")
-
 [node name="Label" type="Label" parent="MainCamera2D/Restart" unique_id=1760208731]
+layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -359,21 +368,32 @@ text = "RESTART"
 [node name="RestartAnimationPlayer" type="AnimationPlayer" parent="MainCamera2D/Restart" unique_id=1790942351]
 libraries/ = SubResource("AnimationLibrary_p625d")
 
-[node name="Menu" type="Area2D" parent="MainCamera2D" unique_id=945080603]
+[node name="Menu" type="Button" parent="MainCamera2D" unique_id=1978627534]
 visible = false
-position = Vector2(239, 0)
-scale = Vector2(1e-05, 1e-05)
+offset_left = 239.0
+offset_right = 247.0
+offset_bottom = 8.0
+action_mode = 0
 script = ExtResource("8_8cuoo")
 
-[node name="TextureRect" type="Sprite2D" parent="MainCamera2D/Menu" unique_id=1623502940]
+[node name="TextureRect" type="TextureRect" parent="MainCamera2D/Menu" unique_id=1106070666]
 texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -112.0
+offset_top = -43.5
+offset_right = 114.0
+offset_bottom = 43.5
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("7_twldb")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MainCamera2D/Menu" unique_id=1955153999]
-position = Vector2(0, -8.5)
-shape = SubResource("RectangleShape2D_pqwjj")
-
 [node name="Label" type="Label" parent="MainCamera2D/Menu" unique_id=1538845176]
+layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -412,10 +432,12 @@ stream = ExtResource("9_8cuoo")
 volume_db = -10.0
 pitch_scale = 2.0
 
+[node name="BugFlyingSound" type="AudioStreamPlayer2D" parent="." unique_id=131725098]
+stream = ExtResource("11_meimr")
+
 [connection signal="animation_finished" from="MainCamera2D/WellDone/RoundAnimationPlayer" to="." method="_on_round_animation_player_animation_finished"]
-[connection signal="input_event" from="MainCamera2D/Restart" to="." method="_on_restart_input_event"]
-[connection signal="input_event" from="MainCamera2D/Restart" to="MainCamera2D/Restart" method="_on_input_event"]
-[connection signal="input_event" from="MainCamera2D/Menu" to="MainCamera2D/Menu" method="_on_input_event"]
+[connection signal="button_down" from="MainCamera2D/Restart" to="MainCamera2D/Restart" method="_on_button_down"]
+[connection signal="button_down" from="MainCamera2D/Menu" to="MainCamera2D/Menu" method="_on_button_down"]
 [connection signal="timeout" from="RoundTimer" to="." method="_on_round_timer_timeout"]
 [connection signal="timeout" from="GameOverTimer" to="." method="_on_game_over_timer_timeout"]
 [connection signal="timeout" from="SuperAttackTimer" to="." method="_on_super_attack_timer_timeout"]
